@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+pdfplumber
+google-generativeai
+supabase
+python-dotenv
+pydantic
+pandas
+numpy
+httpx
+bcrypt
+pyjwt
+email-validator

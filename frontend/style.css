@@ -1,0 +1,881 @@
+/* ── RESET & BASE ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:    #4f46e5;
+  --primary-dk: #3730a3;
+  --success:    #059669;
+  --danger:     #dc2626;
+  --warning:    #d97706;
+  --bg:         #f8fafc;
+  --surface:    #ffffff;
+  --border:     #e2e8f0;
+  --text:       #1e293b;
+  --text-muted: #64748b;
+  --radius:     10px;
+  --shadow:     0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:  0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── NAVBAR ─────────────────────────────────────── */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  margin-right: 32px;
+}
+
+.navbar-icon,
+.navbar-logo {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+.navbar-brand span { color: var(--text); }
+
+.navbar-nav {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center; /* Menyejajarkan ikon & teks secara vertikal di tengah */
+    gap: 8px;            /* Memberi jarak yang pas antara ikon & teks */
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    color: #64748b;
+    transition: all 0.2s ease;
+}
+
+/* Ukuran khusus untuk ikon di dalam navbar agar tidak "raksasa" */
+.nav-link svg {
+    width: 18px;  /* Ukuran ikon yang ideal untuk navbar */
+    height: 18px;
+    stroke-width: 2px; /* Ketebalan garis ikon */
+}
+
+.nav-link:hover    { background: var(--bg); color: var(--text); }
+.nav-link.active   { background: #eef2ff; color: var(--primary); border-radius: 8px; }
+
+/* ── LAYOUT ─────────────────────────────────────── */
+.container { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+
+#app-main .container { padding-top: 70px; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── CARDS ──────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 16px;
+}
+
+.card-title {
+    font-size: 16px; /* Ukuran teks judul kartu */
+    font-weight: 600;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+}
+
+/* ── PAGE HEADER ────────────────────────────────── */
+.page-header {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    
+    /* Warna fallback jika gradasi gagal muat */
+    color: #4F46E5; 
+    
+    /* Seting gradasi biru profesional */
+    background: linear-gradient(to right,#826cf0, #4F46E5);
+    
+    /* Trik agar gradasi masuk ke dalam teks */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Tambahan agar elemen membungkus teks dengan benar */
+    display: table; 
+    line-height: 1.2;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── BUTTONS ────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all .15s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover { background: var(--primary-dk); }
+
+.btn-success {
+  background: var(--success);
+  color: white;
+  border-color: var(--success);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-outline:hover { background: var(--bg); }
+
+.btn-sm { padding: 7px 12px; font-size: 12px; }
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ── FORMS ──────────────────────────────────────── */
+.form-group { margin-bottom: 16px; }
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color .15s, box-shadow .15s;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,70,229,.1);
+}
+
+.form-control::placeholder { color: var(--text-muted); }
+
+textarea.form-control { resize: vertical; min-height: 80px; }
+
+/* ── FILE DROP ZONE ─────────────────────────────── */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  background: var(--bg);
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: var(--primary);
+  background: #eef2ff;
+}
+
+.drop-zone-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.drop-zone-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.drop-zone-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── SESSION GRID ───────────────────────────────── */
+.sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.session-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: var(--shadow);
+}
+
+.session-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.session-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.session-card-position {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.session-card-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 12px;
+}
+
+/* ── BADGE / STATUS ─────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge-success { background: #d1fae5; color: #065f46; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-danger  { background: #fee2e2; color: #991b1b; }
+.badge-info    { background: #dbeafe; color: #1e40af; }
+
+/* ── TABLE ──────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+
+.rank-num {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rank-1 { color: #d97706; }
+.rank-2 { color: #64748b; }
+.rank-3 { color: #b45309; }
+
+/* ── SCORE BAR ──────────────────────────────────── */
+.score-bar-wrap { display: flex; align-items: center; gap: 8px; }
+
+.score-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--primary);
+  transition: width .6s ease;
+}
+
+.score-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 26px;
+  text-align: right;
+}
+
+/* ── ALERTS ─────────────────────────────────────── */
+.alert {
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.alert-danger  { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.alert-info    { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+
+/* ── UPLOAD QUEUE ───────────────────────────────── */
+.upload-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.upload-item:last-child { border-bottom: none; }
+
+.upload-item-name { flex: 1; font-weight: 500; }
+
+.upload-status {
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* ── MODAL ──────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+  padding: 16px;
+  display: none;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+  width: 100%; max-width: 480px;
+  padding: 28px;
+}
+
+.modal-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-title { font-size: 16px; font-weight: 700; }
+
+.modal-close {
+  background: none; border: none;
+  font-size: 20px; cursor: pointer;
+  color: var(--text-muted);
+  padding: 2px 6px; border-radius: 4px;
+}
+
+.modal-close:hover { background: var(--bg); }
+
+/* ── EMPTY STATE ────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-muted);
+}
+
+.empty-state-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-state-text { font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+.empty-state-hint { font-size: 13px; }
+
+/* ── LOADING SPINNER ────────────────────────────── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── PROGRESS BAR ───────────────────────────────── */
+.progress-wrap {
+  background: var(--border);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 4px;
+  transition: width .3s ease;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 600px) {
+  .container { padding: 20px 16px; }
+  .page-header { flex-direction: column; }
+  .sessions-grid { grid-template-columns: 1fr; }
+}
+
+/* ════════════════════════════════════════════════
+   TAMBAHAN CSS — Login, Dashboard, Podium, Toggle
+════════════════════════════════════════════════ */
+
+/* ── LOGIN SCREEN ───────────────────────────────── */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);
+  padding: 24px;
+}
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(79,70,229,.12);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-logo-icon {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.login-logo-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.login-logo-text span {
+  color: var(--text);
+}
+
+.login-logo-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.login-logo-img {
+  height: 70px;
+  width: auto;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+/* ── AUTH TABS (Login/Register) ────────────────── */
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth-tab {
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: all .15s;
+  margin-bottom: -1px;
+}
+
+.auth-tab:hover {
+  color: var(--text);
+}
+
+.auth-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* ── DASHBOARD STATS ────────────────────────────── */
+/* Container kartu statistik */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Dari 200px ke 160px */
+    gap: 12px; /* Jarak antar kartu dipersempit sedikit */
+    margin-bottom: 24px;
+}
+
+/* Styling kartu utama */
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Membuat konten rata kiri */
+    text-align: left;
+}
+
+/* Kotak Ikon (Bordered Box) */
+.stat-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.stat-icon-box svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Ukuran Angka dan Label */
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Variasi Warna Ikon (Soft Background & Border) */
+.icon-purple { background: #f5f3ff; border: 1px solid #ddd6fe; color: #7c3aed; }
+.icon-green { background: #f0fdf4; border: 1px solid #bbf7d0; color: #16a34a; }
+.icon-green-header { background: #10B981; border: 1px solid #10B981; color: white; }
+.icon-orange { background: #fff7ed; border: 1px solid #fed7aa; color: #ea580c; }
+.icon-blue { background: #f0f9ff; border: 1px solid #bae6fd; color: #0284c7; }
+.icon-red { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; }
+
+.stat-card:hover { transform: translateY(-2px); }
+
+.stat-card-success { border-top: 3px solid var(--success); }
+.stat-card-info    { border-top: 3px solid var(--primary); }
+.stat-card-warning { border-top: 3px solid var(--warning); }
+.stat-card-muted   { border-top: 3px solid #94a3b8; }
+
+.stat-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+
+
+/* ── ACTIVE SESSION TABLE DI DASHBOARD ─────────── */
+.dashboard-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dashboard-session-row:last-child { border-bottom: none; }
+
+/* ── SESSION STATUS TOGGLE ──────────────────────── */
+.toggle-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all .2s;
+}
+
+.toggle-status-btn.active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.toggle-status-btn.active:hover {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.toggle-status-btn.closed {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.toggle-status-btn.closed:hover {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* ── SESSION CARD: STATUS INDICATOR ────────────── */
+.session-card.session-closed {
+  opacity: .75;
+  border-left: 3px solid #94a3b8;
+}
+
+.session-card.session-active {
+  border-left: 3px solid var(--success);
+}
+
+/* ── SESSION FILTER TABS ────────────────────────── */
+#filter-all.active-filter,
+#filter-active.active-filter,
+#filter-closed.active-filter {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* ── RANKING PODIUM (TOP 3) ─────────────────────── */
+.podium-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.podium-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform .2s;
+}
+
+.podium-card:hover { transform: translateY(-2px); }
+
+/* Rank 1 — menonjol lebih besar */
+.podium-card.rank-1-card {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 8px 24px rgba(251,191,36,.2);
+  padding: 28px 20px;
+}
+
+.podium-card.rank-2-card {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-color: #94a3b8;
+}
+
+.podium-card.rank-3-card {
+  background: linear-gradient(135deg, #fff7ed, #fed7aa);
+  border-color: #fb923c;
+}
+
+.podium-medal {
+  font-size: 36px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.podium-card.rank-1-card .podium-medal { font-size: 48px; }
+
+.podium-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.podium-card.rank-1-card .podium-name {
+  font-size: 17px;
+}
+
+.podium-email {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+.podium-score {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.podium-card.rank-1-card .podium-score {
+  font-size: 32px;
+  color: #b45309;
+}
+
+.podium-score-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.podium-rank-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.rank-badge-1 { background: #fbbf24; color: #78350f; }
+.rank-badge-2 { background: #94a3b8; color: #1e293b; }
+.rank-badge-3 { background: #fb923c; color: #7c2d12; }
+
+.podium-scores-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0,0,0,.08);
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.podium-score-pill {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.06);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── NAVBAR ADMIN BADGE ─────────────────────────── */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eef2ff;
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
